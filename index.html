@@ -1,538 +1,583 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-br" class="no-js">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vinicius | Portfolio</title>
-    <link rel="stylesheet" href="styles.css">
+    <title>Vinicius Rodrigues | Desenvolvedor Full Stack</title>
+    <meta name="description"
+        content="Portfólio de Vinicius Rodrigues, desenvolvedor full stack: projetos, tech stack, eventos e certificações.">
+    <meta name="theme-color" content="#00a6ff">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <script src="https://kit.fontawesome.com/94de8cdde8.js" crossorigin="anonymous"></script>
-    <link rel="stylesheet" type='text/css' href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Newsreader:ital,opsz,wght@1,6..72,300..500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <script>document.documentElement.classList.replace('no-js', 'js');</script>
 </head>
 
 <body>
-    <!-- Custom Cursor -->
-    <div class="cursor-dot"></div>
-    <div class="cursor-outline"></div>
+    <!-- Ícones reutilizáveis -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="i-arrow" viewBox="0 0 16 16">
+            <path d="M4.5 11.5l7-7M5.75 4.5h5.75v5.75" fill="none" stroke="currentColor" stroke-width="1.6"
+                stroke-linecap="round" stroke-linejoin="round" />
+        </symbol>
+        <symbol id="i-down" viewBox="0 0 16 16">
+            <path d="M8 3v10M3.75 8.75L8 13l4.25-4.25" fill="none" stroke="currentColor" stroke-width="1.6"
+                stroke-linecap="round" stroke-linejoin="round" />
+        </symbol>
+        <symbol id="i-sun" viewBox="0 0 16 16">
+            <circle cx="8" cy="8" r="3" fill="currentColor" />
+            <path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"
+                stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+        </symbol>
+        <symbol id="i-moon" viewBox="0 0 16 16">
+            <path d="M13.2 10.3A5.6 5.6 0 0 1 5.7 2.8a5.6 5.6 0 1 0 7.5 7.5z" fill="currentColor" />
+        </symbol>
+    </svg>
 
-    <!-- Video Background Context -->
-    <div class="bg-canvas">
-        <video autoplay muted loop playsinline class="video-bg">
-            <source src="BackgroundVideo.mp4" type="video/mp4">
-        </video>
-    </div>
-    <div class="noise-overlay"></div>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-    <header class="header">
-        <div class="container nav-container">
-            <a href="#home" class="logo">Vinicius<span>.dev</span></a>
-
-            <div class="nav-wrapper" id="navigation">
-                <nav class="navbar" aria-label="Navegação principal">
-                    <ul class="nav-links">
-                        <li><a href="#home" class="nav-item active">Home</a></li>
-                        <li><a href="#projetos" class="nav-item">Projetos</a></li>
-                        <li><a href="#sobre" class="nav-item">Sobre</a></li>
-                        <li><a href="#contato" class="btn btn-outline btn-contact">Contato</a></li>
+    <header class="nav" id="nav">
+        <div class="nav__inner">
+            <div class="nav__pill">
+                <a href="#top" class="nav__logo" aria-label="Vinicius Rodrigues, voltar ao início">V.</a>
+                <nav aria-label="Navegação principal">
+                    <ul class="nav__links" id="navLinks">
+                        <li><a href="#projetos">Projetos</a></li>
+                        <li><a href="#sobre">Sobre</a></li>
+                        <li><a href="#eventos">Eventos</a></li>
+                        <li><a href="#certificacoes">Certificações</a></li>
+                        <li><a href="#experiencia">Experiência</a></li>
                     </ul>
                 </nav>
+                <button class="nav__menu" type="button" aria-expanded="false" aria-controls="navLinks">
+                    <span>Menu</span><span class="nav__menu-icon" aria-hidden="true"></span>
+                </button>
             </div>
-
-            <button class="hamburger" type="button" aria-label="Abrir menu" aria-controls="navigation"
-                aria-expanded="false">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </button>
+            <a class="cta cta--nav" href="#contato">
+                <span class="cta__label">Contato</span>
+                <span class="cta__icon"><span class="arrow-swap"><svg><use href="#i-arrow" /></svg><svg><use href="#i-arrow" /></svg></span></span>
+            </a>
         </div>
     </header>
 
-    <main id="home" class="hero section-padding">
-        <div class="container hero__container">
-            <div class="hero__content reveal reveal-left">
-                <span class="badge">
-                    <i class="fa-solid fa-code"></i> Desenvolvedor Full Stack
-                </span>
-                <h1 class="hero__name">Transformando código em <br><span class="gradient-text">Experiências
-                        Digitais.</span></h1>
-                <p class="hero__description">
-                    Sou <strong>Vinicius Rodrigues</strong>. Especialista em criar soluções modernas,
-                    automações eficientes e interfaces de alta performance.
-                </p>
+    <main id="conteudo" tabindex="-1">
 
-                <div class="hero__actions">
-                    <a href="#projetos" class="btn btn-primary">
-                        Ver Projetos <i class="fa-solid fa-arrow-right"></i>
-                    </a>
-                    <a href="Vinicius_Rodrigues_Curriculo_2026.pdf" class="btn btn-primary" target="_blank" download>
-                        Baixar Currículo <i class="fa-solid fa-download"></i>
-                    </a>
-                    <div class="social-links">
-                        <a href="https://github.com/Vinni071" target="_blank" aria-label="GitHub">
-                            <i class="fa-brands fa-github"></i>
-                        </a>
-                        <a href="https://www.linkedin.com/in/vinicius-rodrigues-da-costa-075543238/" target="_blank"
-                            aria-label="LinkedIn">
-                            <i class="fa-brands fa-linkedin-in"></i>
-                        </a>
-                        <a href="https://www.instagram.com/vinicius_costa_071/" target="_blank" aria-label="Instagram">
-                            <i class="fa-brands fa-instagram"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="hero__image-wrapper reveal reveal-right delay-200">
-                <div class="hero__image-inner" id="heroImageInner">
-                    <img src="img/WhatsApp Image 2026-04-10 at 09.08.05.jpeg" alt="Foto de Vinicius Rodrigues"
-                        class="profile-pic">
-                    <div class="floating-icon icon-python"><i class="fa-brands fa-python"></i></div>
-                    <div class="floating-icon icon-js"><i class="fa-brands fa-js"></i></div>
-                    <div class="floating-icon icon-react"><i class="fa-brands fa-react"></i></div>
-                </div>
-            </div>
-        </div>
-
-        <a href="#linguagens" class="scroll-indicator">
-            <span class="mouse">
-                <span class="wheel"></span>
-            </span>
-            <span>Scroll</span>
-        </a>
-    </main>
-
-    <section id="linguagens" class="skills section-padding">
-        <div class="container">
-            <div class="section-header reveal">
-                <h2 class="section-title">Tech Stack</h2>
-                <p class="section-subtitle">Ferramentas e tecnologias que domino e utilizo para construir soluções
-                    escaláveis.</p>
-            </div>
-
-            <div class="skills__grid">
-                <div class="skill-card reveal delay-200">
-                    <i class="devicon-cplusplus-plain"></i>
-                    <span>C++</span>
-                </div>
-                <div class="skill-card reveal delay-300">
-                    <i class="devicon-html5-plain colored"></i>
-                    <span>HTML5</span>
-                </div>
-                <div class="skill-card reveal delay-400">
-                    <i class="devicon-css3-plain colored"></i>
-                    <span>CSS3</span>
-                </div>
-                <div class="skill-card reveal delay-100">
-                    <i class="devicon-javascript-plain colored"></i>
-                    <span>JavaScript</span>
-                </div>
-                <div class="skill-card reveal delay-200">
-                    <i class="devicon-typescript-plain colored"></i>
-                    <span>TypeScript</span>
-                </div>
-                <div class="skill-card reveal delay-300">
-                    <i class="devicon-python-plain colored"></i>
-                    <span>Python</span>
-                </div>
-                <div class="skill-card reveal delay-400">
-                    <i class="devicon-dart-plain colored"></i>
-                    <span>Dart</span>
-                </div>
-                <div class="skill-card reveal delay-100">
-                    <i class="devicon-flutter-plain colored"></i>
-                    <span>Flutter</span>
-                </div>
-                <div class="skill-card reveal delay-200">
-                    <i class="devicon-rust-plain colored"></i>
-                    <span>Rust</span>
-                </div>
-                <div class="skill-card reveal delay-300">
-                    <i class="devicon-postgresql-plain colored"></i>
-                    <span>PostgreSQL</span>
-                </div>
-                <div class="skill-card reveal delay-400">
-                    <i class="devicon-csharp-plain"></i>
-                    <span>C#</span>
-                </div>
-                <div class="skill-card reveal delay-100">
-                    <i class="devicon-microsoftsqlserver-plain colored"></i>
-                    <span>SQL Server</span>
-                </div>
-                <div class="skill-card reveal delay-200">
-                    <i class="devicon-git-plain colored"></i>
-                    <span>Git</span>
-                </div>
-                <div class="skill-card reveal delay-300">
-                    <i class="devicon-nodejs-plain colored"></i>
-                    <span>Node.js</span>
-                </div>
-                <div class="skill-card reveal delay-400">
-                    <i class="devicon-react-original colored"></i>
-                    <span>React</span>
-                </div>
-                <div class="skill-card reveal delay-100">
-                    <i class="devicon-nextjs-plain"></i>
-                    <span>Next.js</span>
-                </div>
-                <div class="skill-card reveal delay-200">
-                    <i class="devicon-django-plain"></i>
-                    <span>Django</span>
-                </div>
-                <div class="skill-card reveal delay-300">
-                    <i class="devicon-tailwindcss-original colored"></i>
-                    <span>Tailwind</span>
-                </div>
-                <div class="skill-card reveal delay-400 custom-icon">
-                    <svg viewBox="0 0 24 24" fill="#6c63ff" width="56" height="56">
-                        <path
-                            d="M12 0C5.385 0 0 5.339 0 12c0 6.614 5.385 12 12 12 6.614 0 12 -5.386 12 -12S18.614 0 12 0ZM8.648 3.813c1.275 -0.068 10.697 2.302 11.43 2.943 0.614 0.85 0.614 9.118 0 9.685 -0.284 0.095 -2.127 -0.283 -4.205 -0.755 0 2.031 -0.143 3.966 -0.426 4.203 -0.756 0.236 -10.772 -2.267 -11.527 -2.928 -0.615 -0.85 -0.615 -9.119 0 -9.686 0.283 -0.094 2.079 0.284 4.205 0.756 0 -2.031 0.142 -3.969 0.425 -4.205a0.448 0.448 0 0 1 0.098 -0.013Zm-0.523 4.265c-0.048 2.362 0.095 4.961 0.425 5.434 0.426 0.378 4.158 1.418 7.276 2.174 0.047 -2.41 -0.095 -5.008 -0.426 -5.481 -0.425 -0.378 -4.157 -1.418 -7.275 -2.127Z">
-                        </path>
-                    </svg>
-                    <span>Advpl</span>
-                </div>
-                <div class="skill-card reveal delay-400 custom-icon">
-                    <svg viewBox="0 0 24 24" fill="#f7df1e" width="56" height="56">
-                        <path
-                            d="M12 0C5.385 0 0 5.339 0 12c0 6.614 5.385 12 12 12 6.614 0 12 -5.386 12 -12S18.614 0 12 0ZM8.648 3.813c1.275 -0.068 10.697 2.302 11.43 2.943 0.614 0.85 0.614 9.118 0 9.685 -0.284 0.095 -2.127 -0.283 -4.205 -0.755 0 2.031 -0.143 3.966 -0.426 4.203 -0.756 0.236 -10.772 -2.267 -11.527 -2.928 -0.615 -0.85 -0.615 -9.119 0 -9.686 0.283 -0.094 2.079 0.284 4.205 0.756 0 -2.031 0.142 -3.969 0.425 -4.205a0.448 0.448 0 0 1 0.098 -0.013Zm-0.523 4.265c-0.048 2.362 0.095 4.961 0.425 5.434 0.426 0.378 4.158 1.418 7.276 2.174 0.047 -2.41 -0.095 -5.008 -0.426 -5.481 -0.425 -0.378 -4.157 -1.418 -7.275 -2.127Z">
-                        </path>
-                    </svg>
-                    <span>TL++</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="projetos" class="projects section-padding">
-        <div class="container">
-            <div class="section-header reveal">
-                <h2 class="section-title">Projetos Selecionados</h2>
-                <p class="section-subtitle">Alguns dos meus trabalhos recentes e de destaque. Explorando arquitetura,
-                    lógica e design.</p>
-            </div>
-
-            <div class="projects__grid">
-                <!-- Project 1 -->
-                <article class="project-card reveal">
-                    <div class="card-icon"><i class="fa-solid fa-network-wired"></i></div>
-                    <h3>URL Sniffer</h3>
-                    <p>Ferramenta em Python para monitoramento e registro de URLs em rede para auditoria de segurança e
-                        análise de pacotes.</p>
-                    <div class="tags">
-                        <span>Python</span>
-                        <span>Security</span>
-                        <span>Networking</span>
-                    </div>
-                    <div class="card-footer">
-                        <a href="https://github.com/Vinni071/url-sniffer" target="_blank" class="link-arrow">
-                            Visualizar no GitHub <i class="fa-solid fa-arrow-right"></i>
-                        </a>
-                    </div>
-                </article>
-
-                <!-- Project 2 -->
-                <!-- <article class="project-card reveal delay-100">
-                    <div class="card-icon"><i class="fa-solid fa-music"></i></div>
-                    <h3>Spritefy</h3>
-                    <p>Mergulhe na nostalgia. Player de música web 8-bit com playlists dinâmicas e um visual retro
-                        moderno de alta performance.</p>
-                    <div class="tags">
-                        <span>HTML/CSS</span>
-                        <span>JavaScript Vanilla</span>
-                    </div>
-                    <div class="card-footer">
-                        <a href="https://github.com/Vinni071/spritefy" target="_blank" class="link-arrow">
-                            Visualizar no GitHub <i class="fa-solid fa-arrow-right"></i>
-                        </a>
-                    </div>
-                </article> -->
-
-                <!-- Project 3 -->
-                <article class="project-card reveal delay-200">
-                    <div class="card-icon"><i class="fa-solid fa-gamepad"></i></div>
-                    <h3>Jogo de Batalha Naval</h3>
-                    <p>Jogo de batalha naval desenvolvido em Python com interface gráfica. Com oponente IA.</p>
-                    <div class="tags">
-                        <span>Python</span>
-                        <span>Game Logic</span>
-                    </div>
-                    <div class="card-footer">
-                        <a href="https://github.com/Vinni071/batalha_naval_python" target="_blank" class="link-arrow">
-                            Visualizar no GitHub <i class="fa-solid fa-arrow-right"></i>
-                        </a>
-                    </div>
-                </article>
-
-                <!-- Project 4 -->
-                <article class="project-card reveal delay-300">
-                    <div class="card-icon"><i class="fa-solid fa-chart-pie"></i></div>
-                    <h3>MyFinance Web App</h3>
-                    <p>Plataforma financeira completa para controle de gastos, visualização de gráficos dinâmicos e
-                        estabelecimento de metas com React e TypeScript no framework Next.js.</p>
-                    <div class="tags">
-                        <span>React</span>
-                        <span>TypeScript</span>
-                        <span>Next.js</span>
-                    </div>
-                    <div class="card-footer">
-                        <a href="https://myfinance-web-app.vercel.app/" target="_blank" class="link-arrow">
-                            Visitar Site <i class="fa-solid fa-arrow-right"></i>
-                        </a>
-                    </div>
-                </article>
-
-
-                <!-- Project 5 -->
-                <article class="project-card reveal delay-300">
-                    <div class="card-icon"><i class="fa-solid fa-people-group"></i></div>
-                    <h3>Hackathon Tuiuti Summit 2025 - Intertechne</h3>
-                    <p>Projeto desenvolvido para a Intertechne com o desafio de criar um software para acelerar o
-                        processo de montagem de fichas técnicas de projetos de engenharia, utilizando IA para gerar a
-                        ficha técnica com base em um documento de contrato.</p>
-                    <div class="tags">
-                        <span>Python</span>
-                        <span>Django</span>
-                        <span>IA</span>
-                        <span>Trabalho em Equipe</span>
-                        <span>Experiências</span>
-                    </div>
-                    <div class="card-footer">
-                        <img src="img/summit.jpeg" alt="Equipe Summit" style="border-radius: 15px;">
-                    </div>
-                </article>
-
-
-                <!-- Project 6 -->
-                <article class="project-card reveal delay-300">
-                    <div class="card-icon"><i class="fa-solid fa-people-group"></i></div>
-                    <h3>Renault Transformation Day 2024</h3>
-                    <p>Projeto desenvolvido para a Renault com o desafio de melhorar a usabilidade da caçamba de uma
-                        caminhonete, com a experiencia de trabalho em equipe e desenvolvimento de um protótipo
-                        funcional.</p>
-                    <div class="tags">
-                        <span>Blender</span>
-                        <span>Trabalho em Equipe</span>
-                        <span>Experiências</span>
-                    </div>
-                    <div class="card-footer">
-                        <img src="img/RTD2024.jpeg" alt="Equipe RTD2024" style="border-radius: 15px;">
-                    </div>
-                </article>
-
-                <!--Project 7-->
-                <article class="project-card reveal delay-300">
-                    <div class="card-icon"><i class="fa-solid fa-bolt"></i></div>
-                    <h3>Renault Transformation Day 2025</h3>
-                    <p>Projeto desenvolvido para a Renault com o desafio de criar um software para acelerar o processo
-                        de montagem de peças de marketing da Renault, utilizando IA para gerar imagens, textos e vídeos
-                        para publicidade.</p>
-                    <div class="tags">
-                        <span>Python</span>
-                        <span>Trabalho em Equipe</span>
-                        <span>IA</span>
-                        <span>Experiências</span>
-                    </div>
-                    <div class="card-footer">
-                        <img src="img/RTD2025.jpeg" alt="Equipe RTD2025" style="border-radius: 15px;">
-                    </div>
-                </article>
-
-                <!-- Project 8 -->
-                <article class="project-card reveal delay-300">
-                    <div class="card-icon"><i class="fa-solid fa-people-group"></i></div>
-                    <h3>Renault Transformation Day 2026</h3>
-                    <p>Projeto desenvolvido para a Renault Geely do Brasil com o desafio de transformar o aplicativo
-                        My Renault em uma plataforma inteligente, utilizando dados, segmentação e conectividade para
-                        antecipar necessidades e melhorar a experiência do cliente. Com a equipe TUIUTIZADO,
-                        representando a Universidade Tuiuti do Paraná, conquistamos o <strong>1º lugar no desafio de
-                        IS/IT</strong> e garantimos um veículo para pesquisa e desenvolvimento de projetos acadêmicos
-                        na universidade.</p>
-                    <div class="tags">
-                        <span>Trabalho em Equipe</span>
-                        <span>Experiências</span>
-                    </div>
-                    <div class="card-footer">
-                        <img src="img/RTD2026.jpg" alt="Equipe no Renault Transformation Day 2026"
-                            style="border-radius: 15px;">
-                    </div>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <section id="sobre" class="about section-padding">
-        <div class="container">
-            <div class="about__wrapper reveal">
-                <div class="about__text">
-                    <h2 class="section-title">Sobre Mim</h2>
-                    <p>
-                        Acredito que a tecnologia é a melhor ferramenta para resolver problemas complexos.
-                        Com um background diversificado, transito entre o desenvolvimento de <strong>sistemas backend
-                            robustos</strong>
-                        e a criação de <strong>interfaces frontend interativas</strong>.
+        <!-- HERO: céu pixelado que encolhe para dentro do título -->
+        <section class="hero" id="top" aria-label="Apresentação">
+            <div class="hero__sticky">
+                <canvas class="hero__sky" aria-hidden="true"></canvas>
+                <div class="hero__inner">
+                    <h1 class="hero__title" aria-label="Vinicius Rodrigues, desenvolvedor full stack">
+                        <span class="hero__line hero__line--a" aria-hidden="true">
+                            <span class="w">Transformando</span> <span class="w">código</span><br>
+                            <span class="w">em</span> <span class="w">experiências</span>
+                        </span>
+                        <span class="hero__line hero__line--b" aria-hidden="true">
+                            <span class="w">Vinicius</span> <span class="hero__slot"></span> <span class="w">Rodrigues</span><br>
+                            <span class="w">desenvolvedor</span> <span class="w">full</span> <span class="w">stack</span>
+                        </span>
+                    </h1>
+                    <p class="hero__lead">
+                        Crio soluções modernas, automações eficientes e interfaces de alta performance,
+                        do primeiro esboço até a produção.
                     </p>
-                    <p>
-                        Quando não estou programando, estou pesquisando sobre novas arquiteturas de software,
-                        aprimorando minhas habilidades em UI/UX ou
-                        explorando o mundo dos jogos em busca de inspiração e boas histórias.
-                    </p>
-                </div>
-                <div class="about__stats">
-                    <div class="stat-item reveal delay-100">
-                        <span class="number" data-target="4">0</span>
-                        <span class="label">Anos de Estudo</span>
-                    </div>
-                    <div class="stat-item reveal delay-200">
-                        <span class="number" data-target="15">0</span>
-                        <span class="label">Projetos Práticos</span>
-                    </div>
-                    <div class="stat-item reveal delay-300">
-                        <span class="number" data-target="12">0</span>
-                        <span class="label">Linguagens</span>
+                    <div class="hero__actions">
+                        <a class="cta cta--social" href="https://github.com/Vinni071" target="_blank" rel="noopener">
+                            <span class="cta__label"><i class="devicon-github-original" aria-hidden="true"></i>GitHub</span>
+                            <span class="cta__icon"><span class="arrow-swap"><svg><use href="#i-arrow" /></svg><svg><use href="#i-arrow" /></svg></span></span>
+                        </a>
+                        <a class="cta cta--social" href="https://www.linkedin.com/in/vinicius-rodrigues-da-costa-075543238/"
+                            target="_blank" rel="noopener">
+                            <span class="cta__label"><i class="devicon-linkedin-plain" aria-hidden="true"></i>LinkedIn</span>
+                            <span class="cta__icon"><span class="arrow-swap"><svg><use href="#i-arrow" /></svg><svg><use href="#i-arrow" /></svg></span></span>
+                        </a>
                     </div>
                 </div>
+                <span class="hero__hint" aria-hidden="true">Role para ver</span>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section id="experiencias" class="about section-padding">
-        <div class="container">
-            <div class="section-header reveal">
-                <h2 class="section-title">Experiências</h2>
-                <p class="section-subtitle">Minha trajetória profissional e conhecimento na prática.</p>
-            </div>
+        <!-- PROJETOS + TECH STACK -->
+        <section class="work" id="projetos" aria-labelledby="projetos-title">
+            <div class="container work__grid">
+                <div class="work__cases">
+                    <h2 class="eyebrow" id="projetos-title">Projetos selecionados</h2>
 
-            <div class="experience-list">
-                <div class="experience-card reveal delay-100">
-                    <div class="experience-content">
-                        <span class="experience-date">Jan 2025 - Atual</span>
-                        <h3 class="experience-title">Estágio de TI</h3>
-                        <div class="experience-company"><i class="fa-solid fa-briefcase"></i> WHB Automotive S.A</div>
-                        <p class="experience-description">
-                            Atuação no suporte do sistema ERP TOTVS Protheus, auxiliando usuários com problemas,
-                            instalação e configuração de sistemas, desenvolvimento de Rotinas e Pontos de Entrada em
-                            ADVPL.
-                        </p>
-                    </div>
+                    <!-- MyFinance -->
+                    <article class="case reveal">
+                        <a class="case__media case__media--sky" href="https://myfinance-web-app.vercel.app/"
+                            target="_blank" rel="noopener" aria-label="Abrir o MyFinance Web App">
+                            <canvas class="sky-canvas" data-sky="cover" aria-hidden="true"></canvas>
+                            <div class="mock-app" aria-hidden="true">
+                                <div class="mock-app__side"><b></b><i></i><i></i><i></i><i></i></div>
+                                <div class="mock-app__main">
+                                    <div class="mock-app__bar"><span>MyFinance</span><span>›</span><strong>Dashboard</strong></div>
+                                    <div class="mock-app__cards">
+                                        <div class="mcard"><small>Saldo</small><strong>R$ 4.320</strong><em class="up">+8,2%</em></div>
+                                        <div class="mcard"><small>Gastos do mês</small><strong>R$ 1.870</strong><em class="down">−3,1%</em></div>
+                                        <div class="mcard"><small>Meta: reserva</small><strong>72%</strong><span class="mbar"><span></span></span></div>
+                                    </div>
+                                    <div class="mock-app__chart">
+                                        <div class="bars">
+                                            <span style="--h:.42"></span><span style="--h:.58"></span><span style="--h:.36"></span>
+                                            <span style="--h:.7"></span><span style="--h:.52"></span><span style="--h:.84"></span>
+                                            <span style="--h:.62"></span><span style="--h:.46"></span><span style="--h:.74"></span>
+                                            <span style="--h:.9"></span><span style="--h:.66"></span><span style="--h:.78"></span>
+                                        </div>
+                                        <div class="donut"><span>R$ 1,8k</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <span class="case__arrow" aria-hidden="true"><span class="arrow-swap"><svg><use href="#i-arrow" /></svg><svg><use href="#i-arrow" /></svg></span></span>
+                        </a>
+                        <ul class="tags">
+                            <li>React</li>
+                            <li>TypeScript</li>
+                            <li>Next.js</li>
+                        </ul>
+                        <h3 class="case__title">Gastos, gráficos dinâmicos e metas financeiras em um só app</h3>
+                        <p class="case__meta">MyFinance Web App, plataforma de controle financeiro</p>
+                    </article>
+
+                    <!-- URL Sniffer -->
+                    <article class="case reveal">
+                        <a class="case__media case__media--terminal" href="https://github.com/Vinni071/url-sniffer"
+                            target="_blank" rel="noopener" aria-label="Ver o URL Sniffer no GitHub">
+                            <div class="term" aria-hidden="true">
+                                <div class="term__bar"><i></i><i></i><i></i><span>url-sniffer — python sniffer.py</span></div>
+                                <div class="term__body" data-terminal>
+                                    <p><span class="t-dim">$</span> python sniffer.py --iface eth0</p>
+                                    <p class="t-dim">Capturando pacotes… (Ctrl+C para sair)</p>
+                                </div>
+                            </div>
+                            <span class="case__arrow" aria-hidden="true"><span class="arrow-swap"><svg><use href="#i-arrow" /></svg><svg><use href="#i-arrow" /></svg></span></span>
+                        </a>
+                        <ul class="tags">
+                            <li>Python</li>
+                            <li>Security</li>
+                            <li>Networking</li>
+                        </ul>
+                        <h3 class="case__title">Monitoramento de URLs na rede para auditoria de segurança</h3>
+                        <p class="case__meta">URL Sniffer, registro e análise de pacotes</p>
+                    </article>
+
+                    <!-- Batalha Naval -->
+                    <article class="case reveal">
+                        <a class="case__media case__media--sea" href="https://github.com/Vinni071/batalha_naval_python"
+                            target="_blank" rel="noopener" aria-label="Ver o Jogo de Batalha Naval no GitHub">
+                            <div class="board" aria-hidden="true">
+                                <div class="board__head"><span>Você</span><strong data-board-score>0 acertos</strong><span>IA</span></div>
+                                <div class="board__grid" data-board></div>
+                            </div>
+                            <span class="case__arrow" aria-hidden="true"><span class="arrow-swap"><svg><use href="#i-arrow" /></svg><svg><use href="#i-arrow" /></svg></span></span>
+                        </a>
+                        <ul class="tags">
+                            <li>Python</li>
+                            <li>Game Logic</li>
+                            <li>IA</li>
+                        </ul>
+                        <h3 class="case__title">Batalha naval com interface gráfica e oponente controlado por IA</h3>
+                        <p class="case__meta">Jogo de Batalha Naval em Python</p>
+                    </article>
+                </div>
+
+                <div class="work__stack">
+                    <h2 class="eyebrow">Tech stack</h2>
+                    <ul class="tiles" aria-label="Tecnologias que utilizo">
+                        <li class="tile tile--sky"><span class="tile__card"><i class="devicon-react-original colored"></i></span><span class="tile__name">React</span></li>
+                        <li class="tile tile--black"><span class="tile__card"><i class="devicon-nextjs-plain"></i></span><span class="tile__name">Next.js</span></li>
+                        <li class="tile tile--graphite"><span class="tile__card"><i class="devicon-typescript-plain colored"></i></span><span class="tile__name">TypeScript</span></li>
+                        <li class="tile tile--dark"><span class="tile__card"><i class="devicon-javascript-plain colored"></i></span><span class="tile__name">JavaScript</span></li>
+                        <li class="tile tile--black"><span class="tile__card"><i class="devicon-python-plain colored"></i></span><span class="tile__name">Python</span></li>
+                        <li class="tile tile--clay"><span class="tile__card"><i class="devicon-django-plain"></i></span><span class="tile__name">Django</span></li>
+                        <li class="tile tile--light"><span class="tile__card"><i class="devicon-nodejs-plain colored"></i></span><span class="tile__name">Node.js</span></li>
+                        <li class="tile tile--sand"><span class="tile__card"><i class="devicon-postgresql-plain colored"></i></span><span class="tile__name">PostgreSQL</span></li>
+                        <li class="tile tile--sky"><span class="tile__card"><i class="devicon-flutter-plain colored"></i></span><span class="tile__name">Flutter</span></li>
+                        <li class="tile tile--dark"><span class="tile__card"><i class="devicon-dart-plain colored"></i></span><span class="tile__name">Dart</span></li>
+                        <li class="tile tile--graphite"><span class="tile__card"><i class="devicon-cplusplus-plain"></i></span><span class="tile__name">C++</span></li>
+                        <li class="tile tile--light"><span class="tile__card"><i class="devicon-csharp-plain"></i></span><span class="tile__name">C#</span></li>
+                        <li class="tile tile--sand"><span class="tile__card"><i class="devicon-rust-plain"></i></span><span class="tile__name">Rust</span></li>
+                        <li class="tile tile--black"><span class="tile__card"><i class="devicon-microsoftsqlserver-plain colored"></i></span><span class="tile__name">SQL Server</span></li>
+                        <li class="tile tile--clay"><span class="tile__card"><i class="devicon-git-plain colored"></i></span><span class="tile__name">Git</span></li>
+                        <li class="tile tile--graphite"><span class="tile__card"><i class="devicon-tailwindcss-original colored"></i></span><span class="tile__name">Tailwind</span></li>
+                        <li class="tile tile--light"><span class="tile__card"><i class="devicon-html5-plain colored"></i></span><span class="tile__name">HTML5</span></li>
+                        <li class="tile tile--sky"><span class="tile__card"><i class="devicon-css3-plain colored"></i></span><span class="tile__name">CSS3</span></li>
+                        <li class="tile tile--dark">
+                            <span class="tile__card">
+                                <svg viewBox="0 0 24 24" fill="#8f87ff" aria-hidden="true">
+                                    <path d="M12 0C5.385 0 0 5.339 0 12c0 6.614 5.385 12 12 12 6.614 0 12 -5.386 12 -12S18.614 0 12 0ZM8.648 3.813c1.275 -0.068 10.697 2.302 11.43 2.943 0.614 0.85 0.614 9.118 0 9.685 -0.284 0.095 -2.127 -0.283 -4.205 -0.755 0 2.031 -0.143 3.966 -0.426 4.203 -0.756 0.236 -10.772 -2.267 -11.527 -2.928 -0.615 -0.85 -0.615 -9.119 0 -9.686 0.283 -0.094 2.079 0.284 4.205 0.756 0 -2.031 0.142 -3.969 0.425 -4.205a0.448 0.448 0 0 1 0.098 -0.013Zm-0.523 4.265c-0.048 2.362 0.095 4.961 0.425 5.434 0.426 0.378 4.158 1.418 7.276 2.174 0.047 -2.41 -0.095 -5.008 -0.426 -5.481 -0.425 -0.378 -4.157 -1.418 -7.275 -2.127Z" />
+                                </svg>
+                            </span>
+                            <span class="tile__name">Advpl</span>
+                        </li>
+                        <li class="tile tile--black">
+                            <span class="tile__card">
+                                <svg viewBox="0 0 24 24" fill="#f7df1e" aria-hidden="true">
+                                    <path d="M12 0C5.385 0 0 5.339 0 12c0 6.614 5.385 12 12 12 6.614 0 12 -5.386 12 -12S18.614 0 12 0ZM8.648 3.813c1.275 -0.068 10.697 2.302 11.43 2.943 0.614 0.85 0.614 9.118 0 9.685 -0.284 0.095 -2.127 -0.283 -4.205 -0.755 0 2.031 -0.143 3.966 -0.426 4.203 -0.756 0.236 -10.772 -2.267 -11.527 -2.928 -0.615 -0.85 -0.615 -9.119 0 -9.686 0.283 -0.094 2.079 0.284 4.205 0.756 0 -2.031 0.142 -3.969 0.425 -4.205a0.448 0.448 0 0 1 0.098 -0.013Zm-0.523 4.265c-0.048 2.362 0.095 4.961 0.425 5.434 0.426 0.378 4.158 1.418 7.276 2.174 0.047 -2.41 -0.095 -5.008 -0.426 -5.481 -0.425 -0.378 -4.157 -1.418 -7.275 -2.127Z" />
+                                </svg>
+                            </span>
+                            <span class="tile__name">TL++</span>
+                        </li>
+                    </ul>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section id="experiencias" class="about section-padding">
-        <div class="container">
-            <div class="section-header reveal">
-                <h2 class="section-title">Certificações</h2>
-                <p class="section-subtitle">Minha trajetória profissional e conhecimento na prática.</p>
-            </div>
-
-            <div class="experience-list certifications-list">
-                <div class="experience-card certification-card reveal delay-100">
-                    <div class="experience-content certification-content">
-                        <img src="img/CCNAITN.png" alt="Badge da certificação CCNA: Introduction to Networks"
-                            class="certification-badge-image">
-                        <div class="certification-details">
-                            <span class="experience-date">Novembro 2025</span>
-                            <h3 class="experience-title">CCNA: Introduction to Networks</h3>
-                            <div class="experience-company"><i class="fa-solid fa-briefcase"></i> Cisco Networking
-                                Academy</div>
-                            <p class="card-footer"><a
-                                    href="https://drive.google.com/file/d/1q84bbYI3t4y2lz5hz3x7og7bxRC3ZEn8/view?usp=drive_link"
-                                    target="_blank" class="link-arrow">Ver Certificação <i
-                                        class="fa-solid fa-external-link-alt"></i></a></p>
+        <!-- SOBRE: globo pixelado com zoom no scroll -->
+        <section class="about" id="sobre" aria-labelledby="sobre-title">
+            <div class="about__track">
+                <div class="about__sticky">
+                    <canvas class="about__globe" aria-hidden="true"></canvas>
+                    <div class="globe-pin" aria-hidden="true">
+                        <span class="globe-pin__dot"></span>
+                        <span class="globe-pin__label">
+                            <svg class="flag" viewBox="0 0 20 14">
+                                <rect width="20" height="14" rx="2.5" fill="#1aa34a" />
+                                <path d="M10 2l7 5-7 5-7-5z" fill="#ffd400" />
+                                <circle cx="10" cy="7" r="2.6" fill="#1b3f9c" />
+                            </svg>
+                            Curitiba, BR
+                        </span>
+                    </div>
+                    <div class="about__content container">
+                        <h2 class="about__title" id="sobre-title">Sempre<br>em evolução</h2>
+                        <div class="about__copy">
+                            <p>
+                                Acredito que a tecnologia é a melhor ferramenta para resolver problemas complexos.
+                                Transito entre <strong>sistemas backend robustos</strong> e
+                                <strong>interfaces frontend interativas</strong>. Fora do código, pesquiso novas
+                                arquiteturas de software, aprimoro UI/UX e exploro o mundo dos jogos em busca de
+                                inspiração e boas histórias.
+                            </p>
+                            <dl class="stats">
+                                <div><dt>Anos de estudo</dt><dd data-count="4" data-suffix="+">4+</dd></div>
+                                <div><dt>Projetos práticos</dt><dd data-count="15" data-suffix="+">15+</dd></div>
+                                <div><dt>Linguagens</dt><dd data-count="12">12</dd></div>
+                            </dl>
+                            <a class="cta" href="Vinicius_Rodrigues_Curriculo_2026.pdf" target="_blank" download>
+                                <span class="cta__label">Baixar currículo</span>
+                                <span class="cta__icon"><span class="arrow-swap arrow-swap--down"><svg><use href="#i-down" /></svg><svg><use href="#i-down" /></svg></span></span>
+                            </a>
                         </div>
                     </div>
                 </div>
-                <div class="experience-card certification-card reveal delay-200">
-                    <div class="experience-content certification-content">
-                        <img src="img/I2CS.png" alt="Badge da certificação Introduction to Cybersecurity"
-                            class="certification-badge-image">
-                        <div class="certification-details">
-                            <span class="experience-date">Abril 2026</span>
-                            <h3 class="experience-title">Introduction to Cybersecurity</h3>
-                            <div class="experience-company"><i class="fa-solid fa-briefcase"></i> Cisco Networking
-                                Academy</div>
-                            <p class="card-footer"><a
-                                    href="https://drive.google.com/file/d/1o42DUhLGLNDM8ct2G5ZXlQSN1lG5GXU4/view?usp=drive_link"
-                                    target="_blank" class="link-arrow">Ver Certificação <i
-                                        class="fa-solid fa-external-link-alt"></i></a></p>
-                        </div>
+            </div>
+            <canvas class="seam" aria-hidden="true"></canvas>
+        </section>
+
+        <!-- EVENTOS: colagem de fotos -->
+        <section class="beyond" id="eventos" aria-labelledby="eventos-title">
+            <div class="container">
+                <div class="collage">
+                    <figure class="ph" style="--x:3%;--y:4%;--w:12%;--ar:3/4;--s:.16;--z:1">
+                        <img src="img/RTD2024.jpeg" alt="" loading="lazy" style="object-position:20% 50%">
+                    </figure>
+                    <figure class="ph" style="--x:16%;--y:0%;--w:12%;--ar:4/3;--s:.08;--z:2">
+                        <img src="img/opt/summit.jpg" alt="" loading="lazy" style="object-position:70% 40%">
+                    </figure>
+                    <figure class="ph" style="--x:0%;--y:38%;--w:14%;--ar:4/5;--s:.22;--z:3">
+                        <img src="img/WhatsApp Image 2026-04-10 at 09.08.05.jpeg" alt="Foto de Vinicius Rodrigues" loading="lazy">
+                    </figure>
+                    <figure class="ph" style="--x:14%;--y:30%;--w:16%;--ar:3/4;--s:.12;--z:2">
+                        <img src="img/RTD2025.jpeg" alt="Equipe da Universidade Tuiuti do Paraná no Renault Transformation Day 2025" loading="lazy" style="object-position:55% 50%">
+                    </figure>
+                    <figure class="ph" style="--x:30%;--y:63%;--w:18%;--ar:3/2;--s:.06;--z:2">
+                        <img src="img/opt/rtd2026.jpg" alt="Equipe TUIUTIZADO no palco do Renault Transformation Day 2026" loading="lazy">
+                    </figure>
+                    <figure class="ph" style="--x:50%;--y:66%;--w:16%;--ar:4/3;--s:.14;--z:2">
+                        <img src="img/opt/summit.jpg" alt="Equipe no Hackathon Tuiuti Summit 2025" loading="lazy">
+                    </figure>
+                    <figure class="ph" style="--x:69%;--y:30%;--w:15%;--ar:3/4;--s:.18;--z:3">
+                        <img src="img/opt/rtd2026.jpg" alt="" loading="lazy" style="object-position:42% 45%">
+                    </figure>
+                    <figure class="ph" style="--x:83%;--y:4%;--w:13%;--ar:4/5;--s:.1;--z:1">
+                        <img src="img/RTD2024.jpeg" alt="Equipe no Renault Transformation Day 2024" loading="lazy" style="object-position:70% 50%">
+                    </figure>
+                    <figure class="ph" style="--x:82%;--y:52%;--w:16%;--ar:4/3;--s:.2;--z:2">
+                        <img src="img/RTD2025.jpeg" alt="" loading="lazy" style="object-position:30% 60%">
+                    </figure>
+
+                    <div class="collage__center">
+                        <h2 class="collage__title" id="eventos-title">Além do<br>código</h2>
+                        <p>Hackathons, desafios de inovação e muito trabalho em equipe, representando a
+                            Universidade Tuiuti do Paraná.</p>
+                        <a class="cta" href="#conquistas">
+                            <span class="cta__label">Ver conquistas</span>
+                            <span class="cta__icon"><span class="arrow-swap arrow-swap--down"><svg><use href="#i-down" /></svg><svg><use href="#i-down" /></svg></span></span>
+                        </a>
                     </div>
                 </div>
-                <div class="experience-card certification-card reveal delay-300">
-                    <div class="experience-content certification-content">
-                        <img src="img/NSAS.png" alt="Badge da certificação Network Support and Security"
-                            class="certification-badge-image">
-                        <div class="certification-details">
-                            <span class="experience-date">Abril 2026</span>
-                            <h3 class="experience-title">Network Support and Security</h3>
-                            <div class="experience-company"><i class="fa-solid fa-briefcase"></i> Cisco Networking
-                                Academy</div>
-                            <p class="card-footer"><a
-                                    href="https://drive.google.com/file/d/1pzfSIe4l1D975Lh5LSsF-uDDvM2Y4iPi/view?usp=drive_link"
-                                    target="_blank" class="link-arrow">Ver Certificação <i
-                                        class="fa-solid fa-external-link-alt"></i></a></p>
+
+                <div class="events" id="conquistas">
+                    <article class="event event--win reveal">
+                        <div class="event__top">
+                            <span class="event__year">2026</span>
+                            <span class="event__badge">1º lugar · desafio IS/IT</span>
                         </div>
-                    </div>
-                </div>
-                <div class="experience-card certification-card reveal delay-400">
-                    <div class="experience-content certification-content">
-                        <img src="img/EndpointSecurity.png" alt="Badge da certificação Endpoint Security"
-                            class="certification-badge-image">
-                        <div class="certification-details">
-                            <span class="experience-date">Junho 2026</span>
-                            <h3 class="experience-title">Endpoint Security</h3>
-                            <div class="experience-company"><i class="fa-solid fa-briefcase"></i> Cisco Networking
-                                Academy</div>
-                            <p class="card-footer"><a
-                                    href="https://drive.google.com/file/d/13yYiN2t7QZ2c5SaFZGHoet0Qn6AL5Cn9/view?usp=sharing"
-                                    target="_blank" class="link-arrow">Ver Certificação <i
-                                        class="fa-solid fa-external-link-alt"></i></a></p>
-                        </div>
-                    </div>
-                </div>
-                <div class="experience-card certification-card reveal delay-100">
-                    <div class="experience-content certification-content">
-                        <img src="img/JuniorCSAnalyst.png"
-                            alt="Badge da certificação Junior Cybersecurity Analyst Career Path"
-                            class="certification-badge-image">
-                        <div class="certification-details">
-                            <span class="experience-date">Junho 2026</span>
-                            <h3 class="experience-title">Junior Cybersecurity Analyst Career Path</h3>
-                            <div class="experience-company"><i class="fa-solid fa-briefcase"></i> Cisco Networking
-                                Academy</div>
-                            <p class="card-footer"><a
-                                    href="https://drive.google.com/file/d/18K7kjS0xkpRzQjdFH5tNIDCLs5qgKY-d/view?usp=drive_link"
-                                    target="_blank" class="link-arrow">Ver Certificação <i
-                                        class="fa-solid fa-external-link-alt"></i></a></p>
-                        </div>
-                    </div>
+                        <h3>Renault Transformation Day 2026</h3>
+                        <p>Desafio da Renault Geely do Brasil: transformar o app My Renault em uma plataforma
+                            inteligente, usando dados, segmentação e conectividade para antecipar necessidades e
+                            melhorar a experiência do cliente. Com a equipe TUIUTIZADO conquistamos o
+                            <strong>1º lugar no desafio de IS/IT</strong> e garantimos um veículo para pesquisa e
+                            desenvolvimento de projetos acadêmicos na universidade.</p>
+                        <ul class="tags">
+                            <li>Trabalho em Equipe</li>
+                            <li>Dados</li>
+                            <li>Experiências</li>
+                        </ul>
+                        <figure class="event__photo">
+                            <img src="img/opt/rtd2026.jpg" alt="Equipe TUIUTIZADO comemorando o 1º lugar no Renault Transformation Day 2026" loading="lazy">
+                        </figure>
+                    </article>
+                    <article class="event reveal" style="--d:80ms">
+                        <div class="event__top"><span class="event__year">2025</span></div>
+                        <h3>Hackathon Tuiuti Summit 2025 · Intertechne</h3>
+                        <p>Software para acelerar a montagem de fichas técnicas de projetos de engenharia, usando IA
+                            para gerar a ficha técnica a partir de um documento de contrato.</p>
+                        <ul class="tags">
+                            <li>Python</li>
+                            <li>Django</li>
+                            <li>IA</li>
+                        </ul>
+                    </article>
+                    <article class="event reveal">
+                        <div class="event__top"><span class="event__year">2025</span></div>
+                        <h3>Renault Transformation Day 2025</h3>
+                        <p>Software para acelerar a criação de peças de marketing da Renault, usando IA para gerar
+                            imagens, textos e vídeos para publicidade.</p>
+                        <ul class="tags">
+                            <li>Python</li>
+                            <li>IA</li>
+                            <li>Trabalho em Equipe</li>
+                        </ul>
+                    </article>
+                    <article class="event reveal" style="--d:80ms">
+                        <div class="event__top"><span class="event__year">2024</span></div>
+                        <h3>Renault Transformation Day 2024</h3>
+                        <p>Desafio de melhorar a usabilidade da caçamba de uma caminhonete, com trabalho em equipe e o
+                            desenvolvimento de um protótipo funcional.</p>
+                        <ul class="tags">
+                            <li>Blender</li>
+                            <li>Prototipagem</li>
+                            <li>Trabalho em Equipe</li>
+                        </ul>
+                    </article>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section id="contato" class="contact section-padding">
-        <div class="container reveal">
-            <div class="contact-card">
-                <h2 class="section-title">Vamos trabalhar juntos?</h2>
-                <p>Estou sempre aberto a discutir novos projetos criativos, ideias inovadoras ou oportunidades de
-                    parceria e desenvolvimento de sistemas.</p>
-                <a href="mailto:viniciusr.costa078@gmail.com" class="btn btn-primary btn-large">
-                    <i class="fa-regular fa-envelope"></i> Iniciar Conversa
+        <!-- CERTIFICAÇÕES: selos -->
+        <section class="certs" id="certificacoes" aria-labelledby="certs-title">
+            <div class="container split-head">
+                <h2 class="display" id="certs-title">Certificações</h2>
+                <div class="split-head__side">
+                    <p>Formação contínua em redes e cibersegurança pela Cisco Networking Academy.</p>
+                    <a class="cta" href="https://www.linkedin.com/in/vinicius-rodrigues-da-costa-075543238/"
+                        target="_blank" rel="noopener">
+                        <span class="cta__label">Ver no LinkedIn</span>
+                        <span class="cta__icon"><span class="arrow-swap"><svg><use href="#i-arrow" /></svg><svg><use href="#i-arrow" /></svg></span></span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="stamps" data-drag>
+                <a class="stamp reveal" style="--c:#00a6ff;--c2:#80cfff;--rot:-2.2deg"
+                    href="https://drive.google.com/file/d/18K7kjS0xkpRzQjdFH5tNIDCLs5qgKY-d/view?usp=drive_link"
+                    target="_blank" rel="noopener" aria-label="Ver certificação Junior Cybersecurity Analyst Career Path">
+                    <span class="stamp__paper">
+                        <span class="stamp__art">
+                            <img src="img/JuniorCSAnalyst.png" alt="" loading="lazy">
+                            <canvas data-pixel-src="img/JuniorCSAnalyst.png"></canvas>
+                        </span>
+                        <span class="stamp__perf" aria-hidden="true"></span>
+                        <span class="stamp__foot">
+                            <span class="stamp__meta"><small>2026-06</small><em>Junior Cybersecurity Analyst</em></span>
+                            <span class="stamp__num">05</span>
+                        </span>
+                    </span>
+                </a>
+                <a class="stamp reveal" style="--c:#16b36a;--c2:#8ee2b8;--rot:1.6deg;--d:70ms"
+                    href="https://drive.google.com/file/d/13yYiN2t7QZ2c5SaFZGHoet0Qn6AL5Cn9/view?usp=sharing"
+                    target="_blank" rel="noopener" aria-label="Ver certificação Endpoint Security">
+                    <span class="stamp__paper">
+                        <span class="stamp__art">
+                            <img src="img/EndpointSecurity.png" alt="" loading="lazy">
+                            <canvas data-pixel-src="img/EndpointSecurity.png"></canvas>
+                        </span>
+                        <span class="stamp__perf" aria-hidden="true"></span>
+                        <span class="stamp__foot">
+                            <span class="stamp__meta"><small>2026-06</small><em>Endpoint Security</em></span>
+                            <span class="stamp__num">04</span>
+                        </span>
+                    </span>
+                </a>
+                <a class="stamp reveal" style="--c:#ff3ea5;--c2:#ffa6d4;--rot:-1.2deg;--d:140ms"
+                    href="https://drive.google.com/file/d/1pzfSIe4l1D975Lh5LSsF-uDDvM2Y4iPi/view?usp=drive_link"
+                    target="_blank" rel="noopener" aria-label="Ver certificação Network Support and Security">
+                    <span class="stamp__paper">
+                        <span class="stamp__art">
+                            <img src="img/NSAS.png" alt="" loading="lazy">
+                            <canvas data-pixel-src="img/NSAS.png"></canvas>
+                        </span>
+                        <span class="stamp__perf" aria-hidden="true"></span>
+                        <span class="stamp__foot">
+                            <span class="stamp__meta"><small>2026-04</small><em>Network Support and Security</em></span>
+                            <span class="stamp__num">03</span>
+                        </span>
+                    </span>
+                </a>
+                <a class="stamp reveal" style="--c:#ff9500;--c2:#ffcf87;--rot:2deg;--d:210ms"
+                    href="https://drive.google.com/file/d/1o42DUhLGLNDM8ct2G5ZXlQSN1lG5GXU4/view?usp=drive_link"
+                    target="_blank" rel="noopener" aria-label="Ver certificação Introduction to Cybersecurity">
+                    <span class="stamp__paper">
+                        <span class="stamp__art">
+                            <img src="img/I2CS.png" alt="" loading="lazy">
+                            <canvas data-pixel-src="img/I2CS.png"></canvas>
+                        </span>
+                        <span class="stamp__perf" aria-hidden="true"></span>
+                        <span class="stamp__foot">
+                            <span class="stamp__meta"><small>2026-04</small><em>Introduction to Cybersecurity</em></span>
+                            <span class="stamp__num">02</span>
+                        </span>
+                    </span>
+                </a>
+                <a class="stamp reveal" style="--c:#7a5cff;--c2:#c2b4ff;--rot:-1.6deg;--d:280ms"
+                    href="https://drive.google.com/file/d/1q84bbYI3t4y2lz5hz3x7og7bxRC3ZEn8/view?usp=drive_link"
+                    target="_blank" rel="noopener" aria-label="Ver certificação CCNA: Introduction to Networks">
+                    <span class="stamp__paper">
+                        <span class="stamp__art">
+                            <img src="img/CCNAITN.png" alt="" loading="lazy">
+                            <canvas data-pixel-src="img/CCNAITN.png"></canvas>
+                        </span>
+                        <span class="stamp__perf" aria-hidden="true"></span>
+                        <span class="stamp__foot">
+                            <span class="stamp__meta"><small>2025-11</small><em>CCNA: Introduction to Networks</em></span>
+                            <span class="stamp__num">01</span>
+                        </span>
+                    </span>
                 </a>
             </div>
-        </div>
-    </section>
+        </section>
+
+        <!-- EXPERIÊNCIA: acordeão -->
+        <section class="talk" id="experiencia" aria-labelledby="exp-title">
+            <div class="container talk__grid">
+                <div class="talk__head">
+                    <h2 class="display" id="exp-title">Experiência</h2>
+                    <p class="muted">Minha trajetória profissional e o conhecimento na prática, em respostas curtas.</p>
+                </div>
+                <div class="acc">
+                    <div class="acc__item is-open">
+                        <h3><button class="acc__q" type="button" aria-expanded="true" aria-controls="acc-1" id="accq-1">
+                                Estágio de TI · WHB Automotive S.A<span class="acc__plus" aria-hidden="true"></span></button></h3>
+                        <div class="acc__a" id="acc-1" role="region" aria-labelledby="accq-1">
+                            <div><div class="acc__body">
+                                <span class="acc__date">Jan 2025 — Atual</span>
+                                <p>Atuação no suporte do sistema ERP TOTVS Protheus, auxiliando usuários com problemas,
+                                    instalação e configuração de sistemas, e desenvolvimento de rotinas e pontos de
+                                    entrada em ADVPL.</p>
+                            </div></div>
+                        </div>
+                    </div>
+                    <div class="acc__item">
+                        <h3><button class="acc__q" type="button" aria-expanded="false" aria-controls="acc-2" id="accq-2">
+                                Com quais tecnologias você trabalha?<span class="acc__plus" aria-hidden="true"></span></button></h3>
+                        <div class="acc__a" id="acc-2" role="region" aria-labelledby="accq-2">
+                            <div><div class="acc__body">
+                                <p>No estágio: TOTVS Protheus, ADVPL e TL++. Nos projetos: React, Next.js, TypeScript,
+                                    Python, Django e bancos como PostgreSQL e SQL Server.</p>
+                            </div></div>
+                        </div>
+                    </div>
+                    <div class="acc__item">
+                        <h3><button class="acc__q" type="button" aria-expanded="false" aria-controls="acc-3" id="accq-3">
+                                Onde vejo mais do seu código?<span class="acc__plus" aria-hidden="true"></span></button></h3>
+                        <div class="acc__a" id="acc-3" role="region" aria-labelledby="accq-3">
+                            <div><div class="acc__body">
+                                <p>No GitHub: <a class="link" href="https://github.com/Vinni071" target="_blank"
+                                        rel="noopener">github.com/Vinni071</a>.</p>
+                            </div></div>
+                        </div>
+                    </div>
+                    <div class="acc__item">
+                        <h3><button class="acc__q" type="button" aria-expanded="false" aria-controls="acc-4" id="accq-4">
+                                Posso baixar seu currículo?<span class="acc__plus" aria-hidden="true"></span></button></h3>
+                        <div class="acc__a" id="acc-4" role="region" aria-labelledby="accq-4">
+                            <div><div class="acc__body">
+                                <p>Claro: <a class="link" href="Vinicius_Rodrigues_Curriculo_2026.pdf" target="_blank"
+                                        download>Vinicius_Rodrigues_Curriculo_2026.pdf</a>.</p>
+                            </div></div>
+                        </div>
+                    </div>
+                    <div class="acc__item">
+                        <h3><button class="acc__q" type="button" aria-expanded="false" aria-controls="acc-5" id="accq-5">
+                                Como entro em contato?<span class="acc__plus" aria-hidden="true"></span></button></h3>
+                        <div class="acc__a" id="acc-5" role="region" aria-labelledby="accq-5">
+                            <div><div class="acc__body">
+                                <p>Por e-mail em <a class="link" href="mailto:viniciusr.costa078@gmail.com">viniciusr.costa078@gmail.com</a>
+                                    ou pelo <a class="link" href="https://www.linkedin.com/in/vinicius-rodrigues-da-costa-075543238/"
+                                        target="_blank" rel="noopener">LinkedIn</a>.</p>
+                            </div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTATO -->
+        <section class="contact" id="contato" aria-labelledby="contato-title">
+            <div class="container">
+                <div class="contact__card reveal">
+                    <canvas class="sky-canvas" data-sky="contact" aria-hidden="true"></canvas>
+                    <div class="contact__inner">
+                        <h2 class="contact__title" id="contato-title">Vamos trabalhar<br>juntos?</h2>
+                        <p>Estou sempre aberto a discutir novos projetos criativos, ideias inovadoras ou oportunidades
+                            de parceria e desenvolvimento de sistemas.</p>
+                        <a class="cta" href="mailto:viniciusr.costa078@gmail.com">
+                            <span class="cta__label">Iniciar conversa</span>
+                            <span class="cta__icon"><span class="arrow-swap"><svg><use href="#i-arrow" /></svg><svg><use href="#i-arrow" /></svg></span></span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
 
     <footer class="footer">
-        <div class="container">
-            <p> <strong>2026, Vinicius Rodrigues.</strong></p>
+        <div class="container footer__grid">
+            <div class="footer__id">
+                <p class="footer__name">Vinicius<br>Rodrigues</p>
+                <ul class="footer__social">
+                    <li><a href="https://www.linkedin.com/in/vinicius-rodrigues-da-costa-075543238/" target="_blank" rel="noopener">LinkedIn</a></li>
+                    <li><a href="https://github.com/Vinni071" target="_blank" rel="noopener">GitHub</a></li>
+                    <li><a href="https://www.instagram.com/vinicius_costa_071/" target="_blank" rel="noopener">Instagram</a></li>
+                    <li><a href="mailto:viniciusr.costa078@gmail.com">viniciusr.costa078@gmail.com</a></li>
+                </ul>
+            </div>
+            <nav class="footer__nav" aria-label="Rodapé">
+                <a href="#projetos">Projetos</a>
+                <a href="#sobre">Sobre</a>
+                <a href="#eventos">Eventos</a>
+                <a href="#certificacoes">Certificações</a>
+                <a href="#experiencia">Experiência</a>
+            </nav>
+            <div class="footer__clock">
+                <svg class="clock__icon" data-clock-icon aria-hidden="true"><use href="#i-sun" /></svg>
+                <span>Curitiba, BR</span>
+                <span class="clock__time" data-clock>--:--</span>
+                <span class="clock__tz">GMT-3</span>
+            </div>
         </div>
+        <p class="container footer__copy">© 2026 Vinicius Rodrigues</p>
+        <div class="footer__mark" aria-hidden="true"><span>Vinicius</span></div>
     </footer>
 
+    <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
     <script src="script.js"></script>
 </body>
 
